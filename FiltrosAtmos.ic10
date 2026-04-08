@@ -1,0 +1,16 @@
+alias Atmos d0
+alias Led1 d1
+alias Led2 d2
+
+inicio:
+
+ls r0 Atmos 0 Quantity
+ls r1 Atmos 1 Quantity
+
+div r2 r0 100
+div r3 r1 100
+
+s Led1 Setting r2
+s Led2 Setting r3
+
+j inicio

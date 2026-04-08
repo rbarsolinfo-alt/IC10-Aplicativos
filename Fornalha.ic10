@@ -1,0 +1,80 @@
+alias Fornalha d0
+alias DisplayConst d1
+alias DisplayInvar d2
+
+
+inicioConst:
+
+l r0 Fornalha Pressure
+l r1 Fornalha Temperature
+
+
+bgt r0 20500 TestaTempConst
+
+blt r0 20499 TestaAmareloConst
+
+TestaAmareloConst:
+bgt r0 20000 TestaTempConstAmarelo
+blt r0 19999 CorVermelhaConst
+
+TestaTempConst:
+bgt r1 1000 CorVerdeConst
+j inicioInvar
+
+TestaTempConstAmarelo:
+bgt r1 800 TestaMaiorTempConst
+blt r1 799 CorVermelhaConst
+
+
+TestaMaiorTempConst:
+blt r1 999 CorAmarelaConst
+
+CorVermelhaConst:
+s DisplayConst Color 4
+j inicioInvar
+
+CorAmarelaConst:
+s DisplayConst Color 5
+j inicioInvar
+
+CorVerdeConst:
+s DisplayConst Color 2
+j inicioInvar
+
+
+inicioInvar:
+
+blt r0 20000 TestaMinPressInvar
+bgt r0 20000 CorVermelhoInvar
+
+TestaMinPressInvar:
+bgt r0 19000 TestaTempMaxInvar
+bgt r0 18000 TestaTempAmareloMaxInvar
+
+
+TestaTempAmareloMaxInvar:
+bgt r1 1200 CorAmareloInvar
+blt r1 1200 CorVermelhoInvar
+
+CorVermelhoInvar:
+s DisplayInvar Color 4
+j inicioElectrum
+
+TestaTempMaxInvar:
+blt r1 1500 TestaTempMinInvar
+bgt r1 1500 CorVermelhoInvar
+
+TestaTempMinInvar:
+bgt r1 1350 CorVerdeInvar
+bgt r1 1200 CorAmareloInvar
+blt r1 1200 CorVermelhoInvar
+
+CorVerdeInvar:
+s DisplayInvar Color 2
+j inicioElectrum
+
+CorAmarelaConst:
+s DisplayInvar Color 5
+j inicioElectrum
+
+inicioElectrum:
